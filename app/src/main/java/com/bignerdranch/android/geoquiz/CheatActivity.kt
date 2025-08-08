@@ -12,6 +12,7 @@ import com.bignerdranch.android.geoquiz.databinding.ActivityCheatBinding
 
 private const val EXTRA_ANSWER_IS_TRUE = "com.bignerdranch.android.geoquiz.answer_is_true"
 const val EXTRA_ANSWER_SHOWN = "com.bignerdranch.android.geoquiz.answer_shown"
+const val EXTRA_TYPICAL_CHEATER = "com.bignerdranch.android.geoquiz.typical_cheater"
 private const val TAG = "CheatActivity"
 
 class CheatActivity : AppCompatActivity() {
@@ -21,7 +22,8 @@ class CheatActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        cheaterDetected = savedInstanceState?.getBoolean("CheaterCheck") ?: false
+        cheaterDetected = savedInstanceState?.getBoolean("CheaterCheck") ?: intent.getBooleanExtra(
+            EXTRA_TYPICAL_CHEATER, false)
         Log.d(TAG, "cheaterDetected restored from savedInstanceState = " + cheaterDetected.toString())
         setAnswerShownResult()
         binding = ActivityCheatBinding.inflate(layoutInflater)
@@ -58,9 +60,10 @@ class CheatActivity : AppCompatActivity() {
     }
 
     companion object {
-        fun newIntent(packageContext: Context, answerIsTrue: Boolean): Intent {
+        fun newIntent(packageContext: Context, answerIsTrue: Boolean, isCheater: Boolean): Intent {
             return Intent(packageContext, CheatActivity::class.java).apply {
                 putExtra(EXTRA_ANSWER_IS_TRUE, answerIsTrue)
+                putExtra(EXTRA_TYPICAL_CHEATER, isCheater)
             }
         }
     }

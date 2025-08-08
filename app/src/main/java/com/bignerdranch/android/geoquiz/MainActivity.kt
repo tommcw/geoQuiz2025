@@ -64,7 +64,8 @@ class MainActivity : AppCompatActivity() {
 
         binding.cheatButton.setOnClickListener {
             val answerIsTrue = quizViewModel.currentQuestionAnswer
-            val intent = CheatActivity.newIntent(this@MainActivity, answerIsTrue)
+            val isCheater = quizViewModel.isCheater
+            val intent = CheatActivity.newIntent(this@MainActivity, answerIsTrue, isCheater) ///
             cheatLauncher.launch(intent)
         }
 
